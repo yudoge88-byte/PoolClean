@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 200 60% 98%;
+    --foreground: 210 50% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 11%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 210 50% 11%;
+    --secondary: 195 60% 95%;
+    --secondary-foreground: 210 50% 11%;
+    --muted: 195 30% 95%;
+    --muted-foreground: 210 25% 35%;
+    --accent: 195 100% 50%;
+    --accent-foreground: 210 50% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 195 30% 88%;
+    --input: 195 30% 88%;
+    --ring: 195 100% 50%;
+    --radius: 0.625rem;
+    
+    --navy: 210 50% 11%;
+    --aqua: 195 100% 50%;
+    --sky: 200 60% 98%;
+    --slate: 210 25% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-navy {
+    color: hsl(var(--navy));
+  }
+  
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+  
+  .text-aqua {
+    color: hsl(var(--aqua));
+  }
+  
+  .bg-aqua {
+    background-color: hsl(var(--aqua));
+  }
+  
+  .bg-sky {
+    background-color: hsl(var(--sky));
+  }
+  
+  .text-slate {
+    color: hsl(var(--slate));
+  }
+  
+  .gradient-aqua {
+    background: linear-gradient(135deg, #00C3FF 0%, #0088CC 100%);
+  }
+  
+  .shadow-card {
+    box-shadow: 0 18px 45px rgba(11, 27, 45, 0.10);
+  }
+  
+  .shadow-card-hover {
+    box-shadow: 0 24px 55px rgba(11, 27, 45, 0.15);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--sky));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--aqua));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0088CC;
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out forwards;
+}
